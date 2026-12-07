@@ -19,10 +19,12 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
-      - name: 안드로이드 구성 요소 설치
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: 안드로이드 구성 요소 설치 (라이선스 동의 포함)
+        run: |
+          SM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SM" ]; then SM=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1); fi
+          yes | "$SM" --licenses > /dev/null || true
+          "$SM" "platforms;android-34" "build-tools;34.0.0" > /dev/null
 
       - uses: gradle/actions/setup-gradle@v4
         with:
