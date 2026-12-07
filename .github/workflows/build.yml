@@ -1,0 +1,51 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: 안드로이드 구성 요소 설치
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: APK 만들기
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: gradle assembleRelease --no-daemon
+
+      - name: 파일 이름 정하기
+        run: cp app/build/outputs/apk/release/app-release.apk SimpleLauncher.apk
+
+      - name: 릴리스에 올리기 (고정 다운로드 주소)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          target_commitish: ${{ github.sha }}
+          name: 간단 런처 (빌드 ${{ github.run_number }})
+          make_latest: true
+          overwrite_files: true
+          files: SimpleLauncher.apk
+          body: |
+            SimpleLauncher.apk : 안드로이드 기본 홈 화면 앱
+            빌드 ${{ github.run_number }}
