@@ -11,7 +11,7 @@ class CrashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val trace = intent.getStringExtra("trace") ?: "(오류 내용 없음)"
-        val text = TextView(this).apply {
+        val body = TextView(this).apply {
             text = "간단 런처 오류 내용입니다. 이 화면을 캡처해서 보내 주세요.\n\n$trace"
             textSize = 11f
             setTextIsSelectable(true)
@@ -21,7 +21,7 @@ class CrashActivity : AppCompatActivity() {
             text = "닫기"
             setOnClickListener { finishAffinity() }
         }
-        val scroll = ScrollView(this).apply { addView(text) }
+        val scroll = ScrollView(this).apply { addView(body) }
         val layout = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
             addView(scroll, android.widget.LinearLayout.LayoutParams(-1, 0, 1f))
