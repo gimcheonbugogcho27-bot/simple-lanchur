@@ -12,7 +12,7 @@ android {
         minSdk = 26
         targetSdk = 34
         versionCode = System.getenv("BUILD_NUMBER")?.toIntOrNull() ?: 1
-        versionName = "1.0.0"
+        versionName = "1.0.1"
     }
 
     // 항상 같은 키로 서명해야 새 버전을 기존 앱 위에 설치할 수 있어요.
