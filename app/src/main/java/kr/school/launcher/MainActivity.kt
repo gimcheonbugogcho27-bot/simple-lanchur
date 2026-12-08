@@ -53,7 +53,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     // 위로 밀기 / 아래로 밀기를 알아내는 도구
-    private val swipe = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+    // by lazy: 화면이 준비된 뒤에 만들어야 해서 나중에 만듭니다.
+    private val swipe by lazy { GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
         override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
             val dy = e2.y - (e1?.y ?: e2.y)
             if (drawer.visibility != View.VISIBLE && dy < -150 && abs(vy) > 400) {
@@ -66,7 +67,7 @@ class MainActivity : AppCompatActivity() {
             }
             return false
         }
-    })
+    }) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
