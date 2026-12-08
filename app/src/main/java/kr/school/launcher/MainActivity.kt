@@ -156,7 +156,8 @@ class MainActivity : AppCompatActivity() {
         homeAdapter.submit(homeIds.mapNotNull { byPkg[it] })
         dockAdapter.submit(dockIds.mapNotNull { byPkg[it] })
         filterDrawer(search.text.toString())
-        root.setBackgroundResource(WALLPAPERS[Prefs.wallpaper(this) % WALLPAPERS.size])
+        root.findViewById<android.widget.ImageView>(R.id.wallpaperView)
+            .setImageResource(WALLPAPERS[Prefs.wallpaper(this) % WALLPAPERS.size])
     }
 
     private fun filterDrawer(query: String) {
@@ -214,7 +215,7 @@ class MainActivity : AppCompatActivity() {
     private fun showWallpaperMenu() {
         AlertDialog.Builder(this)
             .setTitle("배경 고르기")
-            .setItems(arrayOf("파랑", "보라", "초록")) { _, which ->
+            .setItems(arrayOf("배경 1", "배경 2")) { _, which ->
                 Prefs.setWallpaper(this, which)
                 refreshAll()
             }
@@ -249,6 +250,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        private val WALLPAPERS = intArrayOf(R.drawable.bg_blue, R.drawable.bg_purple, R.drawable.bg_green)
+        // 기본 배경은 사용자가 준 두 이미지입니다. 첫 번째 그림이 기본으로 보입니다.
+        private val WALLPAPERS = intArrayOf(R.drawable.wp_1, R.drawable.wp_2)
     }
 }
