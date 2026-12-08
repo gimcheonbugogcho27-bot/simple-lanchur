@@ -19,6 +19,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -41,7 +42,7 @@ class MainActivity : AppCompatActivity() {
     private val dockIds = mutableListOf<String>()   // 아래 독에 있는 앱 (최대 5개)
 
     private val homeAdapter = AppAdapter(::launch, ::showAppMenu)
-    private val dockAdapter = AppAdapter(::launch, ::showAppMenu)
+    private val dockAdapter = AppAdapter(::launch, ::showAppMenu, showLabel = false)
     private val drawerAdapter = AppAdapter(::launch, ::showAppMenu)
 
     private val handler = Handler(Looper.getMainLooper())
@@ -82,16 +83,18 @@ class MainActivity : AppCompatActivity() {
         drawerGrid = findViewById(R.id.drawerGrid)
         search = findViewById(R.id.search)
 
-        homeGrid.layoutManager = GridLayoutManager(this, 4)
+        homeGrid.layoutManager = GridLayoutManager(this, 5)
         homeGrid.adapter = homeAdapter
-        dockGrid.layoutManager = GridLayoutManager(this, 4)
+        dockGrid.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         dockGrid.adapter = dockAdapter
-        drawerGrid.layoutManager = GridLayoutManager(this, 4)
+        drawerGrid.layoutManager = GridLayoutManager(this, 5)
         drawerGrid.adapter = drawerAdapter
 
         search.doAfterTextChanged { filterDrawer(it?.toString() ?: "") }
         findViewById<View>(R.id.drawerScrim).setOnClickListener { closeDrawer() }
-        findViewById<View>(R.id.btnAllApps).setOnClickListener { openDrawer() }
+        findViewById<View>(R.id.btnStart).setOnClickListener {
+            if (drawer.visibility == View.VISIBLE) closeDrawer() else openDrawer()
+        }
         findViewById<View>(R.id.btnSettings).setOnClickListener { openHomeSettings() }
         root.setOnLongClickListener { showWallpaperMenu(); true }
 

@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 class AppAdapter(
     private val onClick: (AppItem) -> Unit,
     private val onLongPress: (AppItem, View) -> Unit,
+    private val showLabel: Boolean = true,
 ) : RecyclerView.Adapter<AppAdapter.ViewHolder>() {
 
     private var items: List<AppItem> = emptyList()
@@ -36,6 +37,7 @@ class AppAdapter(
         val item = items[position]
         holder.icon.setImageDrawable(item.icon)
         holder.label.text = item.label
+        holder.label.visibility = if (showLabel) View.VISIBLE else View.GONE
         holder.itemView.setOnClickListener { onClick(item) }
         holder.itemView.setOnLongClickListener {
             onLongPress(item, holder.itemView)
